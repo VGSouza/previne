@@ -1,0 +1,42 @@
+
+
+CREATE TABLE IF NOT EXISTS unidades (
+  id        INTEGER PRIMARY KEY AUTOINCREMENT,
+  uf        TEXT    NOT NULL,
+  nome      TEXT    NOT NULL,
+  UNIQUE(uf, nome)
+);
+
+CREATE TABLE IF NOT EXISTS setores (
+  id   INTEGER PRIMARY KEY AUTOINCREMENT,
+  nome TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS cargos (
+  id   INTEGER PRIMARY KEY AUTOINCREMENT,
+  nome TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS locais (
+  id   INTEGER PRIMARY KEY AUTOINCREMENT,
+  nome TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS unidade_setor_cargo (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  unidade_id INTEGER NOT NULL REFERENCES unidades(id),
+  setor_id   INTEGER NOT NULL REFERENCES setores(id),
+  cargo_id   INTEGER NOT NULL REFERENCES cargos(id),
+  UNIQUE(unidade_id, setor_id, cargo_id)
+);
+
+CREATE TABLE IF NOT EXISTS unidade_local (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  unidade_id INTEGER NOT NULL REFERENCES unidades(id),
+  local_id   INTEGER NOT NULL REFERENCES locais(id),
+  UNIQUE(unidade_id, local_id)
+);
+
+ALTER TABLE cartoes ADD COLUMN cargo_id  INTEGER REFERENCES cargos(id);
+ALTER TABLE cartoes ADD COLUMN local_id  INTEGER REFERENCES locais(id);
+ALTER TABLE cartoes ADD COLUMN uf        TEXT;
